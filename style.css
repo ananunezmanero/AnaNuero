@@ -1,0 +1,261 @@
+/* Reset / base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #fff; color: #000; }
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #fff;
+  z-index: 1000;
+}
+.logo { font-weight: bold; font-size: 1.5rem; display: flex; align-items: center; }
+
+/* logo image smaller: 36px desktop, 32px on very small screens */
+.logo img {
+  height: 36px;
+  max-height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.nav a { margin-left: 1rem; text-decoration: none; color: #000; }
+
+/* HERO layout */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  position: relative;
+}
+.hero-left { padding: 6rem 2rem 2rem; }
+.hero-left h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.hero-left p { font-size: 1rem; color: #555; max-width: 20rem; }
+.hero-right { display: flex; align-items: center; justify-content: center; }
+
+.big-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: bold;
+  color: #000;
+  line-height: 0.9;
+}
+
+/* --- Hero image responsive behavior (minimal, non-intrusive) --- */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;       /* evita desborde durante crop */
+  min-height: 50vh;       /* fallback para mobile */
+}
+
+.hero-right .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* cover = recorta sin deformar */
+  object-position: center;
+  display: block;
+}
+
+/* Desktop: full viewport height for hero-right, keep proportions */
+@media (min-width: 769px) {
+  .hero-right { height: 100vh; min-height: 100vh; }
+  .hero-right .hero-img { height: 100vh; }
+}
+
+/* Mobile tweak */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; } /* ya lo tenías, repeat to be safe */
+  .hero-right { height: 50vh; min-height: 40vh; }
+  .hero-right .hero-img { height: 100%; }
+}
+
+/* Responsive (duplicate safe-guard) */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 50vh; }
+  .big-name { font-size: clamp(2rem, 15vw, 5rem); }
+}
+
+/* very small screens: slightly smaller logo */
+@media (max-width: 420px) {
+  .logo img { height: 32px; max-height: 32px; }
+}
+
+/* === Projects & Contact styles appended === */
+
+/* Projects grid styles */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.projects { padding: 64px 0; background: #fff; }
+.projects h2 { font-size: 28px; margin-bottom: 6px; }
+.projects .muted { color: #6b7280; margin-bottom: 18px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.project-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(12,15,20,0.04);
+  transition: transform .28s ease;
+}
+.project-card a { display: block; padding: 12px; color: inherit; text-decoration: none;}
+.project-card .thumb {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.project-card h3 { margin: 0 0 6px; font-size: 18px; }
+.project-card p.muted { margin: 0; color: #6b7280; font-size: 14px; }
+
+/* Contact section styles */
+.contact { padding: 48px 0; background: #fafafa; }
+.contact h2 { font-size: 24px; margin-bottom: 6px; }
+.contact .contact-list { list-style: none; padding: 0; margin-top: 12px; }
+.contact .contact-list li { margin-bottom: 10px; color: #111; }
+.contact .contact-list a { color: #06b6d4; text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 780px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .project-card .thumb { height: 180px; }
+  .projects { padding: 40px 0; }
+  .contact { padding: 32px 0; }
+}
+
+/* --- ABOUT SECTION IMPROVEMENTS v2 --- */
+/* container sizing */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+
+.about-section { padding: 36px 0; }
+.about-inner {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 28px;
+  align-items: flex-start;
+  align-content: start;
+}
+.about-thumb img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  filter: grayscale(100%);
+  display: block;
+  border-radius: 4px;
+}
+
+.about-title {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.96;
+  /* more fluid scaling and larger max size */
+  font-size: clamp(1.8rem, 6.6vw, 6.2rem);
+  letter-spacing: -0.02em;
+}
+
+/* Bottom area */
+.about-bottom {
+  margin-top: 36px;
+  border-top: 1px solid #e9e9e9;
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.feature h3 { margin: 0 0 8px 0; font-size: 14px; font-weight: 700; color: #111; }
+.feature p { margin: 0; color: #777; font-size: 14px; line-height: 1.5; }
+
+.about-action { display: flex; justify-content: center; margin-top: 8px; }
+.btn { display: inline-block; padding: 12px 28px; background: #111; color: #fff; border-radius: 999px; text-decoration: none; font-weight: 600; }
+
+/* Medium and up: larger thumbnail, better alignment, less layout shift */
+@media (min-width: 768px) {
+  .about-section { padding: 56px 0; }
+  .about-inner { grid-template-columns: 120px 1fr; gap: 40px; }
+  .about-thumb img { width: 120px; height: 120px; }
+  .about-bottom { grid-template-columns: 2fr 1fr; align-items: center; padding-top: 36px; }
+  .about-action { justify-content: flex-start; margin-top: 0; }
+  .feature p { font-size: 15px; }
+}
+
+/* Larger desktops: allow really big heading but keep alignment */
+@media (min-width: 1200px) {
+  .about-inner { grid-template-columns: 160px 1fr; }
+  .about-thumb img { width: 160px; height: 160px; }
+  .about-title { font-size: clamp(2.2rem, 5.6vw, 7rem); line-height: 0.96; }
+}
+
+/* Small screens: stack nicely and reduce thumb */
+@media (max-width: 767px) {
+  .about-inner { grid-template-columns: 56px 1fr; gap: 18px; }
+  .about-thumb img { width: 56px; height: 56px; }
+  .about-features { grid-template-columns: 1fr; }
+  .about-bottom { padding-top: 20px; }
+  .about-action { margin-top: 12px; }
+}
+
+/* === Animations CSS Helpers (inserted) === */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform .66s cubic-bezier(.2, .9, .2, 1), opacity .58s ease;
+  will-change: transform, opacity;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal .reveal-child {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform .5s cubic-bezier(.2, .9, .2, 1), opacity .45s ease;
+}
+.reveal.is-visible .reveal-child { opacity: 1; transform: translateY(0); }
+
+.header { transition: transform .36s cubic-bezier(.2, .9, .2, 1), box-shadow .2s ease; will-change: transform; }
+.header.header-hidden { transform: translateY(-110%); box-shadow: none; }
+
+.big-name { transition: transform .12s linear; will-change: transform; }
+
+.project-card { transition: transform .36s cubic-bezier(.2, .9, .2, 1), box-shadow .3s ease; }
+.project-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 18px 40px rgba(12,15,20,0.08); }
+
+.btn { transition: transform .18s cubic-bezier(.2, .9, .2, 1), box-shadow .18s ease; }
+.btn:active { transform: translateY(1px) scale(.997); }
+.btn:hover { box-shadow: 0 8px 20px rgba(12,15,20,0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal .reveal-child, .header, .big-name, .project-card, .btn {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Header safe top spacing */
+:root { --header-safe-top: 72px; }
+body { padding-top: var(--header-safe-top); }
+@media (max-width:420px) { :root { --header-safe-top: 64px; } }
+
+/* responsive */
+@media (max-width:700px){
+  .cc-banner-simple{left:0.8rem;right:0.8rem;bottom:0.9rem;padding:.75rem}
+  .cc-inner-simple{flex-direction:column;align-items:flex-start}
+  .cc-actions-simple{width:100%;display:flex;justify-content:flex-end;gap:.5rem}
+}
+/* ================================================================ */
+
+/* Project styles */
+

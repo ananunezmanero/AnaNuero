@@ -1,0 +1,185 @@
+<!-- project.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>In-store employee app for Inditex</title>
+
+  <!-- Same font as home -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+  <main class="pj-root" id="pj-root">
+
+    <!-- Header -->
+    <header class="pj-header" role="banner">
+      <div class="pj-header-inner">
+        <a class="pj-back" href="../index.html" aria-label="Back to home">ANA NUERO</a>
+        <a class="pj-back" href="../index.html" aria-label="Back to home">← Back</a>
+      </div>
+    </header>
+
+    <div class="pj-container">
+
+      <!-- HERO -->
+      <section class="pj-hero pj-reveal">
+        <div>
+          <span class="pj-year">/2024</span>
+          <h1 class="pj-title">In-store employee app for Inditex</h1>
+        </div>
+
+        <aside class="pj-meta-column">
+          <div class="pj-meta-block">
+            <h4>Type of work</h4>
+            <ul>
+              <li>Rapid UX & product consultancy (48h)</li>
+              <li>Product ownership: roadmap & handoff</li>
+              <li>Mobile-first prototyping & acceptance criteria</li>
+            </ul>
+          </div>
+
+          <div class="pj-meta-block">
+            <h4>Scope</h4>
+            <ul>
+              <li>In-store operations: inventory, scanning & task flows</li>
+              <li>Mobile staff app with offline-first sync</li>
+              <li>Omnichannel handoff (POS / ERP integration)</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MOBILE META: visible only on small screens to avoid losing Type/Scope -->
+      <div class="pj-meta-mobile" aria-hidden="false">
+        <div class="pj-meta-block">
+          <h4>Type of work</h4>
+          <ul>
+            <li>Rapid UX & product consultancy (48h)</li>
+            <li>Product ownership: roadmap & handoff</li>
+            <li>Mobile-first prototyping & acceptance criteria</li>
+          </ul>
+        </div>
+
+        <div class="pj-meta-block">
+          <h4>Scope</h4>
+          <ul>
+            <li>In-store operations: inventory, scanning & task flows</li>
+            <li>Mobile staff app with offline-first sync</li>
+            <li>Omnichannel handoff (POS / ERP integration)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MEDIA -->
+      <section class="pj-media pj-reveal">
+        <div class="pj-media-grid">
+
+          <!-- Main image -->
+          <div class="pj-media-main">
+            <div class="pj-media-wrap">
+              <img
+                class="pj-image"
+                src="../images/img-project2-600.png"
+                srcset="../images/img-project2-600.png 600w, ../images/img-project2-1200.png 1200w"
+                sizes="(max-width: 900px) 100vw, calc(100% - 348px)"
+                alt="Mediaset Infinity hero"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+
+          <!-- Secondary image -->
+          <div class="pj-media-side pj-reveal">
+            <div class="pj-side-image-wrap">
+              <img
+                class="pj-side-image"
+                src="../images/img-project2-right-600.png"
+                srcset="../images/img-project2-right-600.png 600w, ../images/img-project2-right-1200.png 1200w"
+                sizes="(max-width: 900px) 100vw, 320px"
+                alt="Mediaset Infinity detail"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BODY -->
+      <section class="pj-body">
+        <h2 class="pj-section-title pj-reveal">Project overview</h2>
+
+        <div class="pj-body-grid">
+
+          <!-- Main column -->
+          <div class="pj-main">
+            <div class="pj-overview pj-reveal">
+              <p> A fast, focused 48-hour consultancy to turn a short briefing into a clear, mobile-first product concept for retail inventory operations. The client asked for a practical, implementation-ready proposal they could use to align product and engineering teams quickly. In two days I ran rapid discovery, sketched personas and contexts, mapped core user journeys, produced mobile-first wireframes (home, scanner, product page, search), and compiled a prioritized set of recommendations and next steps in a concise delivery deck. </p>
+              <h3>What they asked for (brief)</h3>
+              <ul>
+              <li>A rapid concept to improve in-store inventory workflows and online order handling.</li>
+              <li>A solution that works reliably in busy retail environments (frequent interruptions, mixed staff skill levels, possibly low or intermittent connectivity).</li>
+              <li>A mobile-first design that staff can use one-handed and that reduces errors/time to task.</li>
+              </ul>
+              <h3>Key findings from the quick discovery (what I found & validated)</h3>
+              <ul>
+              <li>Two primary user types: the store associate (Beatriz) who moves between floor and backroom, and the warehouse/assistant (Carlos) who focuses on receiving and registering stock. Their needs differ in scope and familiarity with digital tools.</li>
+              <li>Context constraints: fast pace, interruptions, bright store lighting (recommend dark UI for contrast), frequent onboarding of new staff, and zones of low connectivity → the app must be fast, forgiving, and available offline with sync strategies.</li>
+              <li>Primary pain points: delayed inventory updates, unclear task steps for new users, and friction when scanning/adding new items.</li>
+              </ul>
+              <h3>My concrete recommendations</h3>
+              <ul>
+              <li>Mobile-first MVP focused on the essential day-to-day tasks: live inventory updates, barcode/camera scanning, quick add and confirm flows, and a task list for prioritised restocking. (Keep flows to ≤3 taps where possible.)</li>
+              <li>One-handed UI / bottom navigation: place the most used actions (Scan, Tasks, Search, Profile) in the thumb reach area; use large tappable targets and minimal text.</li>
+              <li>Offline-first behaviour with conflict handling: allow local writes and queue sync; provide clear visual state for “synced / pending / conflict” and a simple resolution flow for staff.</li>
+              <li>Fast scanning + graceful fallback: use camera scanning as primary input, with an obvious “add manually” fallback including pre-filled suggestions when detection confidence is low.</li>
+              <li>Role-based home screens: different initial tiles for store associates (task grid, quick scan, top needs) and warehouse users (receive, register, locate).</li>
+              <li>This reduces noise and speeds onboarding.</li>
+              <li>Notifications & task orchestration: task manager per user, push/inline notifications for urgent replenishment and nearby available staff assignment.</li>
+              <li>Visual system tuned for store lighting: dark theme with high contrast, clear photography to help recognise SKUs quickly. Use familiar iconography and minimal copy for fast comprehension.</li>
+              </ul>
+            </div>
+
+            <div class="pj-col pj-reveal">
+              <h3>My role</h3>
+              <p>Solo UX/UI consultant for a 48-hour sprint: I owned rapid discovery, user profiling, flow design, wireframes and high-level UI proposals; I translated the brief into concrete UX patterns and a short, actionable deck that the product team could use for immediate next steps and handoff.</p>
+
+              <h3>Deliverables</h3>
+              <ul>
+              <li>One concise deck (brief → problem → solution → next steps) ready for stakeholders.</li>
+              <li>Personas & usage contexts for store and warehouse roles (behaviours, frustrations, needs).</li>
+              <li>Key user journeys (scanner flow, add/confirm product, update stock, task queue).</li>
+              <li>Mobile-first wireframes: Home (task grid), Scanner, Product page (quick edit/add), Search & Results.</li>
+              <li>UI proposals: thumb-friendly layouts, dark visual system for bright store lighting, iconography recommendations.</li>
+              <li>Prioritized feature list & implementation notes: offline sync, conflict resolution, notification rules, acceptance criteria for MVP.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="pj-sidebar pj-reveal">
+            <div class="pj-col">
+              <h3>Tools</h3>
+<p>Figma, Miro, Slides</p>
+
+<h3>Results</h3>
+<p>A validated mobile-first MVP concept with clear next steps for implementation.</p>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="project.js"></script>
+</body>
+</html>
